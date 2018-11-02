@@ -5,7 +5,7 @@
 ## SensorThings Server
 Each team can apply for more than one SensorThings Server, each server has both [SensorThings](https://developers.sensorup.com/docs/) and Stateless SensorThings. 
 
-The server we set up for you will help you manage your all IoT data. So that you don't have to think about the operating system, the database, the data modal, etc. Just follow the OGC SensorThings API documentation, and you can easily manage your data. 
+The server we set up for you will help you manage all your IoT data. So that you don't have to think about the operating system, the database, the data modal, etc. Just follow the OGC SensorThings API documentation, and you can easily manage your data. 
 
 ## Smart Cities Starter Kit
 Each team can apply more than one starter kit, each kit has three sensors:
