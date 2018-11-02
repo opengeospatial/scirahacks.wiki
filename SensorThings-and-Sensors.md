@@ -17,6 +17,7 @@ All the starter kits have been set up and will send sensor data to a SensorThing
 ## [SensorThings API - Getting Started with Locations and Mapping](http://developers.sensorup.com/tutorials/map/)
 ## [SensorThings API - Getting Started with Graphs and Gauges](http://developers.sensorup.com/tutorials/chart/)
 
+## Stateless SensorThings
 Here is some information about our Stateless SensorThings
 
 Stateless SensorThings simplifies how you interact with an underlying SensorThings server. Goals include:
