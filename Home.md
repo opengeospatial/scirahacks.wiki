@@ -3,5 +3,5 @@ Welcome the the SCIRA Hackathon wiki. This wiki contains information to support 
 Main page
 https://scira.ogc.org/hack
 
-Slack Channel
-https://tinyurl.com/ycw83eg6
+Slack Channel Invitation
+https://tinyurl.com/yc6nu7zr
