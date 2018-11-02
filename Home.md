@@ -4,4 +4,4 @@ Main page
 http://www.opengeospatial.org/ogcevent/181109scirahackathon
 
 Slack Channel
-scirahacks.slack.com
+https://scirahacks.slack.com 
