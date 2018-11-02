@@ -4,4 +4,4 @@ Main page
 https://scira.ogc.org/hack
 
 Slack Channel
-https://scirahacks.slack.com 
+https://tinyurl.com/ycw83eg6
