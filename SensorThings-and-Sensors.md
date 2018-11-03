@@ -1,7 +1,7 @@
 ## Before you started 
 - Learn more about [OGC SensorThings API](https://developers.sensorup.com/docs/) 
-- Learn more about [SenorUp Smart Cities Start Kit](https://smartcities.sensorup.com)
-- Learn more about [SensorThings Chart Library](http://share.sensorup.com/)
+- Learn more about [SensorUp Smart Cities Start Kit](https://smartcities.sensorup.com)
+- Learn more about [SensorUp SensorThings Chart Library](http://share.sensorup.com/)
 
 ## SensorThings Server
 Each team can apply for more than one SensorThings Server, each server has both [SensorThings](https://developers.sensorup.com/docs/) and Stateless SensorThings. 
