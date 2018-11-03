@@ -1,11 +1,17 @@
 ## Before you started 
 - Learn more about [OGC SensorThings API](https://developers.sensorup.com/docs/) 
 - Learn more about [SenorUp Smart Cities Start Kit](https://smartcities.sensorup.com)
+- Learn more about [SensorThings Chart Library](http://share.sensorup.com/)
 
 ## SensorThings Server
 Each team can apply for more than one SensorThings Server, each server has both [SensorThings](https://developers.sensorup.com/docs/) and Stateless SensorThings. 
 
 The server we set up for you will help you manage all your IoT data. So that you don't have to think about the operating system, the database, the data modal, etc. Just follow the OGC SensorThings API documentation, and you can easily manage your data. 
+
+Example: 
+https://stlouis18-01318.sensorup.com/v1.0
+https://stlouis18-01318.sensorup.com/display/v1.0
+https://stlouis18-01318.sensorup.com/s
 
 ## Smart Cities Starter Kit
 Each team can apply more than one starter kit, each kit has three sensors:
