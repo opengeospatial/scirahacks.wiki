@@ -49,7 +49,7 @@ Writing to the Datastreams endpoint first allows you to easily provision your Da
 All of these examples are `POST` requests to the `/s/Observations` endpoint.
 
 So, for example, sending a request to the demo Stateless SensorThings service would be to the following URL.  
-`https://stateless-demo-service.sensorup.com/s/Observations`
+`https://stlouis18-01318.sensorup.com/s/Observations`
 
 ### Basic Temperature Reading
 ```javascript
@@ -190,7 +190,7 @@ With `observationType` (when unspecified, default value is `http://www.opengis.n
 All of these examples are `POST` requests to the `/s/Datastreams` endpoint.
 
 So, for example, sending a request to the demo Stateless SensorThings service would be to the following URL.  
-`https://stateless-demo-service.sensorup.com/s/Datastreams`
+`https://stlouis18-01318.sensorup.com/s/Datastreams`
 
 ### Basic Temperature Datastream
 ```javascript
