@@ -36,6 +36,10 @@ Establish the context for an incident report
     "name": "car-theft",
     "description": "Car theft type of incident"
   },
+  "ObservedProperty": {
+    "name": "vehicle-tag",
+    "description": "Vehicle license number"
+  },
   "Sensor": {
     "name": "joan.q.citizen",
     "description": "Incident reporter"
@@ -62,10 +66,17 @@ Then, send Observations with just the necessary (i.e., identifying) context to /
 .Observation
 ----
 {
-  "result": Y,
+  "result": "Y",
   "Datastream": {
     "Thing": "Washington and Tucker",
     "ObservedProperty": "car-theft"
+  }
+},
+{
+  "result": "MO 34Y 421",
+  "Datastream": {
+    "Thing": "Washington and Tucker",
+    "ObservedProperty": "vehicle-tag"
   }
 }
 ----
