@@ -1,0 +1,71 @@
+= Recording an incident as an Observation in SensorThings API
+
+== Incident
+
+An incident can be considered a feature of interest that occurs over a specific time interval in a specific location or area. Various observations can be connected to that feature, whether sensor readings or reports from human "sensors". Some initial report "recognizes the existence of the incident and establishes it as a feature-of-interest. Other observations can subsequently be recorded as pertaining to that same incident feature.
+
+== SensorThings Model
+
+These are the data objects to be recorded and linked in a SensorThings API service:
+
+image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_API_data_model.svg/800px-SensorThings_API_data_model.svg.png[STAPI Model,width=500]
+
+== Alignment
+
+.Incident as Observation
+[options="header,footer"]
+|====================
+|STAPI Concept |Incident Concept |Notes
+|Feature-of-Interest |Incident | _May_ have geometry if seen
+|Sensor | Reporter | Each reporter is a different sensor
+|Thing |Reporting Place | e.g. car, window, sidewalk place where reporter was located
+|Location |Location of Reporting Place | fixed e.g. window, or mobile e.g. car
+|ObservedProperty |Incident type or attribute| type e.g. gunshot or attribute e.g. crowd size
+|Observation |Incident report | one report may generate several observations for different ObservedProperties
+|====================
+
+== Sample Posts
+
+Establish the context for an incident report
+
+.Context
+----
+{
+  "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
+  "ObservedProperty": {
+    "name": "car-theft",
+    "description": "Car theft type of incident"
+  },
+  "Sensor": {
+    "name": "joan.q.citizen",
+    "description": "Incident reporter"
+  },
+  "Thing": {
+    "name": "Washington and Tucker",
+    "description": "Report Location",
+    "properties": {
+      "city": "St. Louis"
+    }
+  },
+  "FeatureOfInterest": {
+        "name": "Parking334225",
+        "description": "Parking spot at 314 Tucker Boulevard South",    
+        "encodingType": "application/vnd.geo+json",
+        "feature": {
+            "type": "Feature",
+                    "geometry": {"type": "Point", "coordinates": [-90.1992,38.6248]}}},
+}
+----
+
+Then, send Observations with just the necessary (i.e., identifying) context to /s/Observations.
+
+.Observation
+----
+{
+  "result": Y,
+  "Datastream": {
+    "Thing": "Washington and Tucker",
+    "ObservedProperty": "car-theft"
+  }
+}
+----
