@@ -31,10 +31,9 @@ The service requires some objects (e.g. Sensor) to be created so that other obje
 Establish the context for an incident report
 
 .Context
-Post to /s/
+Post to /s/ObservedProperties
 ----
 {
-  "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
   "ObservedProperty": {
     "name": "car-theft",
     "description": "Car theft type of incident"
@@ -42,25 +41,26 @@ Post to /s/
   "ObservedProperty": {
     "name": "vehicle-tag",
     "description": "Vehicle license number"
-  },
-  "Sensor": {
-    "name": "joan.q.citizen",
-    "description": "Incident reporter"
   }
 }
 ----
 
-Then, send places with just the necessary (i.e., identifying) context to /s/Observations.
+Then, send incident-specific information to  /s/Datastreams.
 .Features
 ----
 {
+  "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
+  "Sensor": {
+    "name": "joan.q.citizen",
+    "description": "Incident reporter"
+    },
   "Thing": {
     "name": "Washington and Tucker",
     "description": "Report Location",
     "properties": {
       "city": "St. Louis"
-    }
-  },
+      }
+    },
   "FeatureOfInterest": {
         "name": "Parking334225",
         "description": "Parking spot at 314 Tucker Boulevard South",    
