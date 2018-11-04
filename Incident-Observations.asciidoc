@@ -10,7 +10,7 @@ The SensorThings API allows you to create, update, or delete various linked info
 
 image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_API_data_model.svg/800px-SensorThings_API_data_model.svg.png[STAPI Model,width=800]
 
-The service requires some objects (e.g. Sensor) to be created so that other objects can be linked to them (e.g. Datastream). However, the service allows some objects to be created within other objects, so that one post can create them together. 
+The service requires some objects (e.g. Sensor) to be created so that other objects can be linked to them (e.g. Datastream). However, the service also allows some objects to be created within other objects (deep insert), so that one post can create them together. 
 
 == Alignment
 
