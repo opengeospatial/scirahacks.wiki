@@ -10,13 +10,13 @@ The SensorThings API allows you to create, update, or delete various linked info
 
 image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_API_data_model.svg/800px-SensorThings_API_data_model.svg.png[STAPI Model,width=800]
 
-The service requires some objects (e.g. Sensor) to be created so that other objects can be linked to them (e.g. Datastream). However, the service allows some objects to be created within other objects, so that one post can create them together. Other objects can be created by default when dependent objects are created.
+The service requires some objects (e.g. Sensor) to be created so that other objects can be linked to them (e.g. Datastream). However, the service allows some objects to be created within other objects, so that one post can create them together. 
 
 == Alignment
 
 .Incident as Observation
 [options="header,footer"]
-|====================
+|===================
 |STAPI Concept |Incident Concept |Notes
 |Feature-of-Interest |Incident | _May_ have geometry if seen
 |Sensor | Reporter | Each reporter is a different sensor
@@ -28,7 +28,7 @@ The service requires some objects (e.g. Sensor) to be created so that other obje
 
 == Sample Posts
 
-Establish the context for an incident report
+Establish ObservedProperties that can be recorded for an incident report
 
 .Context
 Post to /s/ObservedProperties
@@ -45,8 +45,8 @@ Post to /s/ObservedProperties
 }
 ----
 
-Then, send incident-specific information to  /s/Datastreams.
-.Features
+Then, send incident-specific information to  /s/Datastreams for each ObservedProperty.
+.Datastreams
 ----
 {
   "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
@@ -56,7 +56,7 @@ Then, send incident-specific information to  /s/Datastreams.
     },
   "Thing": {
     "name": "Washington and Tucker",
-    "description": "Report Location",
+    "description": "Reporting Location",
     "properties": {
       "city": "St. Louis"
       }
