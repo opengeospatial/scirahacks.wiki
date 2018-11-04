@@ -8,7 +8,7 @@ An incident can be considered a feature of interest that occurs over a specific 
 
 These are the data objects to be recorded and linked in a SensorThings API service:
 
-image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_API_data_model.svg/800px-SensorThings_API_data_model.svg.png[STAPI Model,width=500]
+image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_API_data_model.svg/800px-SensorThings_API_data_model.svg.png[STAPI Model,width=800]
 
 == Alignment
 
