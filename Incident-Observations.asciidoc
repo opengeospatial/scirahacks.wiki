@@ -45,7 +45,7 @@ Post to /s/ObservedProperties
 }
 ----
 
-Then, send incident-specific information to  /s/Datastreams for each ObservedProperty.
+Then, Post incident-specific information to  /s/Observations for each ObservedProperty, creating the corresponding Datastream in the process. The first Observation also creates
 .Datastreams
 ----
 {
