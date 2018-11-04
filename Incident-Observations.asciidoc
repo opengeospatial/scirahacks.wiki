@@ -45,19 +45,25 @@ Post to /s/ObservedProperties
 }
 ----
 
+Post to /s/Sensors
+----
+{
+  "Sensor": {
+    "name": "observer",
+    "description": "Incident observer"
+    },
+}
+----
+
 Next, Post incident-specific information to  /s/Observations for each ObservedProperty, creating the corresponding Datastream in the process.
 
 .Datastreams
 ----
 {
   "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
-  "Sensor": {
-    "name": "joan.q.citizen",
-    "description": "Incident reporter"
-    },
   "Thing": {
-    "name": "Washington and Tucker",
-    "description": "Reporting Location",
+    "name": "joan.q.citizen",
+    "description": "Reporting observer",
     "properties": {
       "city": "St. Louis"
       }
