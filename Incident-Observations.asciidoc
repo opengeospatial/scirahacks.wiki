@@ -24,7 +24,7 @@ The service requires some objects (e.g. Sensor) to be created so that other obje
 |Location |Location of Reporter |Location at time of observation
 |ObservedProperty |Incident property|Type e.g. car-theft (Y/N) or attribute e.g. crowd size (integer)
 |Observation |Incident reported item |One report may generate several observations for different ObservedProperties
-|====================
+|===================
 
 == Sample Posts
 
@@ -59,13 +59,11 @@ Next, record incident-specific information about the incident, reporter and thei
 .Post to /s/Things
 ----
 {
-  "Thing": {
     "name": "joan.q.citizen",
     "description": "Reporting observer",
     "properties": {
       "city": "St. Louis"
       }
-    }
     "Locations": [{
       "name": "Washington and Tucker",
       "description": "Intersection",
@@ -97,17 +95,23 @@ Finally record the reported observations, creating the corresponding Datastreams
 {
   "result": "Y",
   "Datastream": [{
+      "name": "incident-report435709"
       "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
-      "Sensor": "Observer",
-      "Thing": "Washington and Tucker",
-      "ObservedProperty": "car-theft"
-  },
+      "Sensor": {"name": "Observer"},
+      "Thing": {"name": "Washington and Tucker"},
+      "ObservedProperty": {"name": "car-theft"}
+    ]},
+  "FeatureOfInterest": {"name": "Incident9437823"}
+},
+{
   "result": "MO 34Y 421",
   "Datastream": [{
+      "name": "vehicle-tag438089"
       "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
-      "Sensor": "Observer",
-      "Thing": "Washington and Tucker",
-      "ObservedProperty": "vehicle-tag"
-  }
+      "Sensor": {"name": "Observer"},
+      "Thing": {"name": "Washington and Tucker"},
+      "ObservedProperty": {"name": "vehicle-tag"}
+  ]}
+      "FeatureOfInterest": {"name": "Incident9437823"}
 }
 ----
