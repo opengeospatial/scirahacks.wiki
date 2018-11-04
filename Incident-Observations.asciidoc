@@ -2,13 +2,15 @@
 
 == Incident
 
-An incident can be considered a feature of interest that occurs over a specific time interval in a specific location or area. Various observations can be connected to that feature, whether sensor readings or reports from human "sensors". Some initial report "recognizes the existence of the incident and establishes it as a feature-of-interest. Other observations can subsequently be recorded as pertaining to that same incident feature.
+An incident can be considered a feature of interest that occurs over a specific time interval in a specific location or area. Various observations can be connected to that feature, whether sensor readings or reports from human "sensors". An initial report may "recognize" the existence of the incident and establish it as a feature-of-interest. Other observations can subsequently be recorded as pertaining to that same incident feature.
 
 == SensorThings Model
 
-These are the data objects to be recorded and linked in a SensorThings API service:
+The SensorThings API allows you to create, update, or delete various linked information objects. These are the data objects to be recorded and linked in a SensorThings API service, and the links between them:
 
 image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_API_data_model.svg/800px-SensorThings_API_data_model.svg.png[STAPI Model,width=800]
+
+The service requires some objects (e.g. Sensor) to be created so that other objects can be linked to them (e.g. Datastream). However, the service allows some objects to be created within other objects, so that one post can create them together. Other objects can be created by default when dependent objects are created.
 
 == Alignment
 
@@ -21,7 +23,7 @@ image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_AP
 |Thing |Reporting Place | e.g. car, window, sidewalk place where reporter was located
 |Location |Location of Reporting Place | fixed e.g. window, or mobile e.g. car
 |ObservedProperty |Incident type or attribute| type e.g. gunshot or attribute e.g. crowd size
-|Observation |Incident report | one report may generate several observations for different ObservedProperties
+|Observation |Incident report item | one report may generate several observations for different ObservedProperties
 |====================
 
 == Sample Posts
@@ -29,6 +31,7 @@ image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_AP
 Establish the context for an incident report
 
 .Context
+Post to /s/
 ----
 {
   "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
