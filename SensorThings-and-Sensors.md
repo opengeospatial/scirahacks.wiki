@@ -22,8 +22,8 @@ Each team can apply more than one starter kit, each kit has three sensors:
 All the starter kits will be set up sending sensor data to a SensorThings server every 5mins. 
 
 # Get started with visualization 
-* [SensorThings API - Getting Started with Locations and Mapping](https://developers.sensoru.com/tutorials/map/)
-* [SensorThings API - Getting Started with Graphs and Gauges](https://developers.sensoru.com/tutorials/chart/)
+* [SensorThings API - Getting Started with Locations and Mapping](http://developers.sensoru.com/tutorials/map/)
+* [SensorThings API - Getting Started with Graphs and Gauges](http://developers.sensoru.com/tutorials/chart/)
 
 ## Stateless SensorThings
 Stateless SensorThings simplifies how you interact with an underlying SensorThings server. Goals include:
