@@ -19,16 +19,16 @@ The service requires some objects (e.g. Sensor) to be created so that other obje
 |===================
 |STAPI Concept |Incident Concept |Notes
 |Feature-of-Interest |Incident | _May_ have geometry if seen
-|Sensor | Observing capability | Eyes and ears are sensors. So are phone cameras.
-|Thing |Reporter | The person doing the reporting, i.e. "platform" for human sensors
-|Location |Location of Reporter | Location at time of observation
-|ObservedProperty |Incident property| type e.g. car-theft (Y/N) or attribute e.g. crowd size (integer)
-|Observation |Incident reported item | one report may generate several observations for different ObservedProperties
+|Sensor | Observing capability |Eyes and ears are sensors. So are phone cameras.
+|Thing |Reporter |The person doing the reporting, i.e. "platform" for human sensors
+|Location |Location of Reporter |Location at time of observation
+|ObservedProperty |Incident property|Type e.g. car-theft (Y/N) or attribute e.g. crowd size (integer)
+|Observation |Incident reported item |One report may generate several observations for different ObservedProperties
 |====================
 
 == Sample Posts
 
-Establish (if needed) ObservedProperties and Sensors that can be recorded for an incident report
+Establish (if not already in store) ObservedProperties and Sensors that can be recorded for an incident report
 
 .Post to /s/ObservedProperties
 ----
@@ -54,9 +54,9 @@ Establish (if needed) ObservedProperties and Sensors that can be recorded for an
 }
 ----
 
-Next, incident specific information
+Next, record incident-specific information about the incident, reporter and their locations (or just a new location if the reporter already exists)
 
-.Post to /s/Things the incident reporter and their location (or just a new location if the reporter already exists)
+.Post to /s/Things
 ----
 {
   "Thing": {
@@ -78,19 +78,19 @@ Next, incident specific information
 }
 ----
 
-.Observations
+.Post to FeaturesOfInterest
 ----
 {
-  "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
-  "FeatureOfInterest": {
-        "name": "Parking334225",
-        "description": "Parking spot at 314 Tucker Boulevard South",    
-        "encodingType": "application/vnd.geo+json",
-        "feature": {
-            "type": "Feature",
-                    "geometry": {"type": "Point", "coordinates": [-90.1992,38.6248]}}}
+    "name": "Incident9437823",
+    "description": "Reported car theft at 314 Tucker Boulevard South",    
+    "encodingType": "application/vnd.geo+json",
+    "feature": {
+         "type": "Feature",
+              "geometry": {"type": "Point", "coordinates": [-90.1992,38.6248]}}}
 }
 ----
+
+Finally record the reported observations, creating the corresponding Datastreams in the process
 
 .Observations
 ----
