@@ -19,11 +19,11 @@ The service requires some objects (e.g. Sensor) to be created so that other obje
 |===================
 |STAPI Concept |Incident Concept |Notes
 |Feature-of-Interest |Incident | _May_ have geometry if seen
-|Sensor | Reporter | Each reporter is a different sensor
-|Thing |Reporting Place | e.g. car, window, sidewalk place where reporter was located
-|Location |Location of Reporting Place | fixed e.g. window, or mobile e.g. car
-|ObservedProperty |Incident type or attribute| type e.g. gunshot or attribute e.g. crowd size
-|Observation |Incident report item | one report may generate several observations for different ObservedProperties
+|Sensor | Observing capability | Eyes and ears are sensors. So are phone cameras.
+|Thing |Reporter | The person doing the reporting, i.e. "platform" for human sensors
+|Location |Location of Reporter | Location at time of observation
+|ObservedProperty |Incident property| type e.g. car-theft (Y/N) or attribute e.g. crowd size (integer)
+|Observation |Incident reported item | one report may generate several observations for different ObservedProperties
 |====================
 
 == Sample Posts
