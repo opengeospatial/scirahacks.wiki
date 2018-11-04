@@ -70,9 +70,7 @@ Then, send Observations with just the necessary (i.e., identifying) context to /
   "Datastream": {
     "Thing": "Washington and Tucker",
     "ObservedProperty": "car-theft"
-  }
-},
-{
+  },
   "result": "MO 34Y 421",
   "Datastream": {
     "Thing": "Washington and Tucker",
