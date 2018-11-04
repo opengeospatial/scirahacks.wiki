@@ -12,7 +12,7 @@ image::https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SensorThings_AP
 
 The service requires some objects (e.g. Sensor) to be created so that other objects can be linked to them (e.g. Datastream). However, the service also allows some objects to be created within other objects (deep insert), so that one post can create them together. 
 
-== Alignment
+== Alignment with Incidents
 
 .Incident as Observation
 [options="header,footer"]
@@ -28,10 +28,9 @@ The service requires some objects (e.g. Sensor) to be created so that other obje
 
 == Sample Posts
 
-Establish ObservedProperties that can be recorded for an incident report
+Establish (if needed) ObservedProperties and Sensors that can be recorded for an incident report
 
-.Context
-Post to /s/ObservedProperties
+.Post to /s/ObservedProperties
 ----
 {
   "ObservedProperty": {
@@ -45,7 +44,7 @@ Post to /s/ObservedProperties
 }
 ----
 
-Post to /s/Sensors
+.Post to /s/Sensors
 ----
 {
   "Sensor": {
@@ -55,19 +54,34 @@ Post to /s/Sensors
 }
 ----
 
-Next, Post incident-specific information to  /s/Observations for each ObservedProperty, creating the corresponding Datastream in the process.
+Next, incident specific information
 
-.Datastreams
+.Post to /s/Things the incident reporter and their location (or just a new location if the reporter already exists)
 ----
 {
-  "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
   "Thing": {
     "name": "joan.q.citizen",
     "description": "Reporting observer",
     "properties": {
       "city": "St. Louis"
       }
-    },
+    }
+    "Locations": [{
+      "name": "Washington and Tucker",
+      "description": "Intersection",
+      "encodingType": "application/vnd.geo+json",
+      "location": { 
+            "type": "Feature",
+                    "geometry": {"type": "Point", "coordinates": [-90.1992,38.6248]}
+      }
+    }
+}
+----
+
+.Observations
+----
+{
+  "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
   "FeatureOfInterest": {
         "name": "Parking334225",
         "description": "Parking spot at 314 Tucker Boulevard South",    
@@ -78,18 +92,22 @@ Next, Post incident-specific information to  /s/Observations for each ObservedPr
 }
 ----
 
-.Finally, the observations
+.Observations
 ----
 {
   "result": "Y",
-  "Datastream": {
-    "Thing": "Washington and Tucker",
-    "ObservedProperty": "car-theft"
+  "Datastream": [{
+      "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
+      "Sensor": "Observer",
+      "Thing": "Washington and Tucker",
+      "ObservedProperty": "car-theft"
   },
   "result": "MO 34Y 421",
-  "Datastream": {
-    "Thing": "Washington and Tucker",
-    "ObservedProperty": "vehicle-tag"
+  "Datastream": [{
+      "observationType": "http://www.opengis.net/def/observationType/IncidentReport",
+      "Sensor": "Observer",
+      "Thing": "Washington and Tucker",
+      "ObservedProperty": "vehicle-tag"
   }
 }
 ----
