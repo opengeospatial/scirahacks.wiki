@@ -43,7 +43,14 @@ Establish the context for an incident report
   "Sensor": {
     "name": "joan.q.citizen",
     "description": "Incident reporter"
-  },
+  }
+}
+----
+
+Then, send places with just the necessary (i.e., identifying) context to /s/Observations.
+.Features
+----
+{
   "Thing": {
     "name": "Washington and Tucker",
     "description": "Report Location",
@@ -57,13 +64,10 @@ Establish the context for an incident report
         "encodingType": "application/vnd.geo+json",
         "feature": {
             "type": "Feature",
-                    "geometry": {"type": "Point", "coordinates": [-90.1992,38.6248]}}},
+                    "geometry": {"type": "Point", "coordinates": [-90.1992,38.6248]}}}
 }
-----
 
-Then, send Observations with just the necessary (i.e., identifying) context to /s/Observations.
-
-.Observation
+.Finally, the observations
 ----
 {
   "result": "Y",
